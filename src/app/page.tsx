@@ -8,6 +8,8 @@ const OPEN_FRAME = `<open xmlns='${NS.FRAMING}' to='localhost' version='1.0' />`
 export default function Page() {
   const [webSocket, setWebSocket] = useState<WebSocket | null>(null);
 
+  const [text, setText] = useState<string>("");
+
   function open() {
     const socket = new WebSocket("wss://localhost:5443/websocket", "xmpp");
 
@@ -52,17 +54,30 @@ export default function Page() {
     webSocket?.close();
   }
 
+  function send() {
+    //
+  }
+
   return (
-    <div className=" flex gap-x-4">
-      <button type="button" onClick={open}>
-        open
-      </button>
-      <button type="button" onClick={login}>
-        login
-      </button>
-      <button type="button" onClick={close}>
-        close
-      </button>
+    <div>
+      <div className=" flex gap-x-4">
+        <button type="button" onClick={open}>
+          open
+        </button>
+        <button type="button" onClick={login}>
+          login
+        </button>
+        <button type="button" onClick={close}>
+          close
+        </button>
+      </div>
+      <div>
+        <label htmlFor="xml-input">xml</label>
+        <input id="xml-input" type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Enter your xml" className=" w-full" />
+        <button type="button" onClick={send}>
+          send
+        </button>
+      </div>
     </div>
   );
 }
