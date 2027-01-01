@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { NS } from "@/xmpp/namespaces";
 
+// serialize
 function createOpenFrame(): string {
-  const root = document.createElementNS(NS.FRAMING, "open");
-  root.setAttribute("to", "localhost");
-  root.setAttribute("version", "1.0");
-  return new XMLSerializer().serializeToString(root);
+  const open = document.createElementNS(NS.FRAMING, "open");
+  open.setAttribute("to", "localhost");
+  open.setAttribute("version", "1.0");
+  const xml = new XMLSerializer().serializeToString(open);
+  return xml;
 }
 
 export default function Page() {
@@ -60,10 +62,16 @@ export default function Page() {
   }
 
   function bind() {
-    webSocket?.send(`<iq xmlns="jabber:client" type="set" id="${crypto.randomUUID()}">
-    <bind xmlns="urn:ietf:params:xml:ns:xmpp-bind">
-    </bind>
-</iq>`);
+    const iq = document.createElementNS(NS.CLIENT, "iq");
+    const id = crypto.randomUUID();
+    iq.setAttribute("id", id);
+    iq.setAttribute("type", "set");
+
+    const bind = document.createElementNS(NS.BIND, "bind");
+    iq.appendChild(bind);
+
+    const xml = new XMLSerializer().serializeToString(iq);
+    webSocket?.send(xml);
   }
 
   function send() {
