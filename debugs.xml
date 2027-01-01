@@ -30,3 +30,25 @@
     </error>
     <body>Hello Bob!</body>
 </message>
+
+<iq xmlns='jabber:client' xml:lang='en' to='alice@localhost/725428839758475176411586' from='charlie@localhost/fluux-wwyzck' type='get' id='9988f331-3f54-44f6-a275-3d76f4838cc0'>
+    <time xmlns='urn:xmpp:time'/>
+</iq>
+
+<presence xmlns='jabber:client' xml:lang='en' to='alice@localhost/725428839758475176411586' from='charlie@localhost/fluux-wwyzck'>
+    <c xmlns='http://jabber.org/protocol/caps' hash='sha-1' node='https://fluux.io/web' ver='QkvpdEbcKfURX8ORnccJmd/gGok='/>
+    <x xmlns='vcard-temp:x:update'>
+        <photo>56fcaebc9053f6e27a3231047e1c9f2a08cb0462</photo>
+    </x>
+    <priority>50</priority>
+</presence>
+
+<message xmlns='jabber:client' xml:lang='en' to='alice@localhost' from='charlie@localhost/fluux-wwyzck' type='chat' id='05001cce-dfd4-4b78-8e52-cc3986968152'>
+    <archived by='alice@localhost' id='1798805405186788'
+        xmlns='urn:xmpp:mam:tmp'/>
+    <stanza-id by='alice@localhost' id='1798805405186788'
+        xmlns='urn:xmpp:sid:0'/>
+    <active xmlns='http://jabber.org/protocol/chatstates'/>
+    <origin-id xmlns='urn:xmpp:sid:0' id='05001cce-dfd4-4b78-8e52-cc3986968152'/>
+    <body>hiii alice</body>
+</message>
