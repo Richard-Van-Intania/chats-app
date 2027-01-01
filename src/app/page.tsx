@@ -54,6 +54,13 @@ export default function Page() {
     webSocket?.close();
   }
 
+  function bind() {
+    webSocket?.send(`<iq xmlns="jabber:client" type="set" id="${crypto.randomUUID()}">
+    <bind xmlns="urn:ietf:params:xml:ns:xmpp-bind">
+    </bind>
+</iq>`);
+  }
+
   function send() {
     webSocket?.send(text.trim());
   }
@@ -66,6 +73,9 @@ export default function Page() {
         </button>
         <button type="button" onClick={login}>
           login
+        </button>
+        <button type="button" onClick={bind}>
+          bind
         </button>
         <button type="button" onClick={close}>
           close
