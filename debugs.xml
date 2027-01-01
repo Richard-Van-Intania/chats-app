@@ -1,1 +1,13 @@
-<success xmlns='urn:ietf:params:xml:ns:xmpp-sasl'/>
+<stream:features xmlns:stream='http://etherx.jabber.org/streams'>
+    <bind xmlns='urn:ietf:params:xml:ns:xmpp-bind'/>
+    <session xmlns='urn:ietf:params:xml:ns:xmpp-session'>
+        <optional/>
+    </session>
+    <c ver='9ClsM0zPMCK8t8JE0gy2umW/7qA=' node='https://www.process-one.net/ejabberd/' hash='sha-1'
+        xmlns='http://jabber.org/protocol/caps'/>
+    <sm xmlns='urn:xmpp:sm:2'/>
+    <sm xmlns='urn:xmpp:sm:3'/>
+    <sub xmlns='urn:xmpp:features:pre-approval'/>
+    <ver xmlns='urn:xmpp:features:rosterver'/>
+    <csi xmlns='urn:xmpp:csi:0'/>
+</stream:features>
