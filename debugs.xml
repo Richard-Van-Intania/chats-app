@@ -1,0 +1,1 @@
+<auth xmlns="${NS.SASL}" mechanism="PLAIN">${encoded}</auth>
