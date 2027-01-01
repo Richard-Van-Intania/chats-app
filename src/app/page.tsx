@@ -1,15 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NS } from "@/xmpp/namespaces";
+
+const OPEN_FRAME = `<open xmlns='${NS.FRAMING}' to='localhost' version='1.0' />`;
 
 export default function Page() {
   const [webSocket, setWebSocket] = useState<WebSocket | null>(null);
 
   function open() {
     const socket = new WebSocket("wss://localhost:5443/websocket", "xmpp");
+
     socket.onopen = () => {
-      setWebSocket(socket);
+      if (socket.protocol === "xmpp" && socket.readyState === WebSocket.OPEN) {
+        setWebSocket(socket);
+        socket.send(OPEN_FRAME);
+      }
+    };
+
+    socket.onmessage = (event) => {
+      console.log("Received:", event.data);
+      const { documentElement } = new DOMParser().parseFromString(event.data, "application/xml");
+      if (documentElement.localName === "success" && documentElement.namespaceURI === NS.SASL) {
+        socket.send(OPEN_FRAME);
+      }
+    };
+
+    socket.onerror = (event) => {
+      console.error("Error:", event);
+    };
+
+    socket.onclose = (event) => {
+      console.log("Closed:", event.code, event.reason);
+      setWebSocket(null);
     };
   }
 
@@ -28,32 +51,6 @@ export default function Page() {
   function close() {
     webSocket?.close();
   }
-
-  useEffect(() => {
-    if (webSocket) {
-      webSocket.onclose = (event) => {
-        console.log(event);
-      };
-
-      webSocket.onerror = (event) => {
-        console.log(event);
-      };
-
-      webSocket.onmessage = (event) => {
-        console.log(event);
-      };
-
-      webSocket.onopen = (event) => {
-        console.log(event);
-      };
-    }
-  }, [webSocket]);
-
-  // useEffect(() => {
-  //   if (webSocket?.readyState) {
-  //     console.log(webSocket.readyState);
-  //   }
-  // }, [webSocket?.readyState]);
 
   return (
     <div className=" flex gap-x-4">
