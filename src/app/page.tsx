@@ -59,8 +59,6 @@ export default function Page() {
     auth.textContent = encoded;
 
     const xml = new XMLSerializer().serializeToString(auth);
-    console.log(xml);
-
     webSocket?.send(xml);
   }
 
