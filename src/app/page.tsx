@@ -54,7 +54,14 @@ export default function Page() {
     const bytes = new TextEncoder().encode(credentials);
     const encoded = btoa(String.fromCharCode(...bytes));
 
-    webSocket?.send(`<auth xmlns='${NS.SASL}' mechanism='PLAIN'>${encoded}</auth>`);
+    const auth = document.createElementNS(NS.SASL, "auth");
+    auth.setAttribute("mechanism", "PLAIN");
+    auth.textContent = encoded;
+
+    const xml = new XMLSerializer().serializeToString(auth);
+    console.log(xml);
+
+    webSocket?.send(xml);
   }
 
   function close() {

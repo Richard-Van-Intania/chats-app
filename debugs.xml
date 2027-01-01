@@ -9,6 +9,8 @@
     </bind>
 </iq>
 
+
+
 <presence xmlns='jabber:client'/>
 
 
@@ -53,8 +55,18 @@
     <body>hiii alice</body>
 </message>
 
+
+
 <iq xmlns='jabber:client' type='result' id='f57b553d-ce4c-4cf6-ad74-46d3f4f222dd'>
     <bind xmlns='urn:ietf:params:xml:ns:xmpp-bind'>
+
+
         <jid>alice@localhost/1262572279946336375112738</jid>
     </bind>
 </iq>
+
+
+
+
+
+<auth xmlns="urn:ietf:params:xml:ns:xmpp-sasl" mechanism="PLAIN">AGFsaWNlAGQ2ZjMxOGM2YmVhMzIzN2NlOTVlYzgxZmJiYmUyMTQ2ZjY5N2MzMGNjMDNlZmZiZWVmYjkyM2ZhN2YwNjhiZmU=</auth>
