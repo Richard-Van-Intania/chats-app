@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { NS } from "@/xmpp/namespaces";
 
-const OPEN_FRAME = `<open xmlns='${NS.FRAMING}' to='localhost' version='1.0' />`;
+function createOpenFrame(): string {
+  const root = document.createElementNS(NS.FRAMING, "open");
+  root.setAttribute("to", "localhost");
+  root.setAttribute("version", "1.0");
+  return new XMLSerializer().serializeToString(root);
+}
 
 export default function Page() {
   const [webSocket, setWebSocket] = useState<WebSocket | null>(null);
@@ -16,7 +21,7 @@ export default function Page() {
     socket.onopen = () => {
       if (socket.protocol === "xmpp" && socket.readyState === WebSocket.OPEN) {
         setWebSocket(socket);
-        socket.send(OPEN_FRAME);
+        socket.send(createOpenFrame());
       }
     };
 
@@ -24,7 +29,7 @@ export default function Page() {
       console.log("Received:", event.data);
       const { documentElement } = new DOMParser().parseFromString(event.data, "application/xml");
       if (documentElement.localName === "success" && documentElement.namespaceURI === NS.SASL) {
-        socket.send(OPEN_FRAME);
+        socket.send(createOpenFrame());
       }
     };
 

@@ -18,7 +18,7 @@
     </x>
 </presence>
 
-<message xmlns='jabber:client' to="charlie@localhost" type="chat" id="55cb1424-b7bsa-4298-bf1a-affaucded1ca29">
+<message xmlns='jabber:client' to="charlie@localhost" type="chat" id="55cb124-b7bsa-4298-bf1a-affaucded1ca29">
     <body>Hello charlie!</body>
 </message>
 
