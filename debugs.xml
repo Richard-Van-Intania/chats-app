@@ -1,1 +1,32 @@
-<auth xmlns='${NS.SASL}' mechanism='PLAIN'>${encoded}</auth>
+<iq xmlns="jabber:client" type="set" id="b39eb737-ad64-479f-84bf-4b170ea1scaff">
+    <bind xmlns="urn:ietf:params:xml:ns:xmpp-bind">
+    </bind>
+</iq>
+
+<iq xmlns='jabber:client' type='result' id='b39eb737-ad64-479f-84bf-4b170ea1scaff'>
+    <bind xmlns='urn:ietf:params:xml:ns:xmpp-bind'>
+        <jid>alice@localhost/725428839758475176411586</jid>
+    </bind>
+</iq>
+
+<presence xmlns='jabber:client'/>
+
+
+<presence xmlns='jabber:client' xml:lang='en' to='alice@localhost/1174937271961254467211458' from='alice@localhost/1174937271961254467211458'>
+    <x xmlns='vcard-temp:x:update'>
+        <photo>675ddfb20b9cbeaa0f0543dd901809d4a3cfbd39</photo>
+    </x>
+</presence>
+
+<message xmlns='jabber:client' to="charlie@localhost" type="chat" id="55cb1424-b7ba-4298-bf1a-affaded1ca29">
+    <body>Hello Bob!</body>
+</message>
+
+<message xmlns='jabber:client' xml:lang='en' to='alice@localhost/1174937271961254467211458' from='bob@localhost' type='error' id='55cb1424-b7ba-4298-bf1a-affaded1ca29'>
+    <error type='modify'>
+        <text xml:lang='en'
+            xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'>Your active privacy list has denied the routing of this stanza.</text>
+        <not-acceptable xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
+    </error>
+    <body>Hello Bob!</body>
+</message>

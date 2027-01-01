@@ -55,7 +55,7 @@ export default function Page() {
   }
 
   function send() {
-    //
+    webSocket?.send(text.trim());
   }
 
   return (
